@@ -1,4 +1,13 @@
 import express, { Request, Response } from 'express';
+import { runMigrations } from './db/migrate';
+
+// Execute database migrations on server boot
+try {
+  runMigrations();
+} catch (err) {
+  console.error('❌ Failed to run database migrations, exiting...', err);
+  process.exit(1);
+}
 
 const app = express();
 const PORT = process.env.PORT || 3000;

@@ -7,12 +7,15 @@
     "dev": "ts-node-dev src/index.ts",
     "clean": "rimraf dist",
     "build": "npm run clean && tsc",
+    "db:setup": "ts-node-dev src/db/run-setup.ts",
     "start": "node dist/index.js"
   },
   "dependencies": {
+    "better-sqlite3": "^12.10.0",
     "express": "^4.19.2"
   },
   "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
     "@types/express": "^4.17.21",
     "@types/node": "^20.14.9",
     "rimraf": "^5.0.7",
